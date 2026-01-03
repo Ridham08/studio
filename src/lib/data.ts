@@ -34,6 +34,18 @@ export const LESSONS: Lesson[] = [
     description: 'Understand the basics of borrowing money.',
     xp: 50,
     icon: Landmark,
+    questions: [
+      {
+        text: 'What is the extra money you pay back when you take out a loan called?',
+        options: ['Interest', 'A gift', 'Bonus money', 'Free cash'],
+        correctAnswer: 0,
+      },
+      {
+        text: 'Who can give you a loan?',
+        options: ['Only friends', 'A bank', 'A stranger on the street', 'Nobody'],
+        correctAnswer: 1,
+      },
+    ],
   },
   {
     id: 'l2',
@@ -41,6 +53,23 @@ export const LESSONS: Lesson[] = [
     description: 'Learn how credit cards work and how to use them wisely.',
     xp: 75,
     icon: CreditCard,
+    questions: [
+        {
+            text: 'Using a credit card is like...',
+            options: ['Using your own money', 'Getting free money', 'Taking a small, short-term loan', 'A magic trick'],
+            correctAnswer: 2,
+        },
+        {
+            text: 'What happens if you don\'t pay your credit card bill in full?',
+            options: ['Nothing', 'You get charged interest', 'The bank forgets about it', 'You get a thank you card'],
+            correctAnswer: 1,
+        },
+        {
+            text: 'A good credit score can help you...',
+            options: ['Run faster', 'Get better loan terms in the future', 'Bake a cake', 'Predict the weather'],
+            correctAnswer: 1,
+        }
+    ]
   },
   {
     id: 'l3',
@@ -48,6 +77,18 @@ export const LESSONS: Lesson[] = [
     description: 'A simple introduction to why we pay taxes.',
     xp: 100,
     icon: ReceiptText,
+    questions: [
+        {
+            text: 'Who collects taxes?',
+            options: ['Your school', 'The government', 'Supermarkets', 'Your parents'],
+            correctAnswer: 1,
+        },
+        {
+            text: 'What are taxes used for?',
+            options: ['To buy video games for everyone', 'To pay for public services like roads and schools', 'To throw big parties', 'They are thrown away'],
+            correctAnswer: 1,
+        }
+    ]
   },
   {
     id: 'l4',
@@ -55,6 +96,18 @@ export const LESSONS: Lesson[] = [
     description: 'Discover the importance of saving for the future.',
     xp: 50,
     icon: PiggyBank,
+    questions: [
+        {
+            text: 'What is a good reason to save money?',
+            options: ['To buy something you really want later', 'To have it for emergencies', 'To build wealth over time', 'All of the above'],
+            correctAnswer: 3,
+        },
+        {
+            text: 'Where is a safe place to keep your savings?',
+            options: ['Under your mattress', 'In a piggy bank', 'In a bank savings account', 'Buried in the yard'],
+            correctAnswer: 2,
+        }
+    ]
   },
   {
     id: 'l5',
@@ -62,6 +115,23 @@ export const LESSONS: Lesson[] = [
     description: 'Learn how to make your money grow.',
     xp: 120,
     icon: TrendingUp,
+    questions: [
+        {
+            text: 'What is a common way to invest your money?',
+            options: ['Buying lottery tickets', 'Buying stocks or mutual funds', 'Hiding it', 'Giving it away'],
+            correctAnswer: 1,
+        },
+        {
+            text: 'Investing always involves some amount of...?',
+            options: ['Risk', 'Certainty', 'Magic', 'Candy'],
+            correctAnswer: 0,
+        },
+        {
+            text: 'What is it called when your investment earnings start making their own earnings?',
+            options: ['A miracle', 'Compound interest', 'Double money', 'A financial echo'],
+            correctAnswer: 1,
+        }
+    ]
   },
   {
     id: 'l6',
@@ -69,5 +139,17 @@ export const LESSONS: Lesson[] = [
     description: 'Protect yourself and your assets from the unexpected.',
     xp: 80,
     icon: ShieldCheck,
+    questions: [
+        {
+            text: 'What is the main purpose of insurance?',
+            options: ['To make you rich', 'To protect you financially from unexpected events', 'To pay for your groceries', 'It\'s a type of lottery'],
+            correctAnswer: 1,
+        },
+        {
+            text: 'The regular payment you make for an insurance policy is called a...?',
+            options: ['Premium', 'Deductible', 'Claim', 'Bonus'],
+            correctAnswer: 0,
+        }
+    ]
   },
 ];

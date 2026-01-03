@@ -56,3 +56,25 @@
     @apply bg-background text-foreground;
   }
 }
+
+@layer utilities {
+  @keyframes shake {
+    0%, 100% {
+      transform: translateX(0) rotate(0);
+      background-color: hsl(var(--background));
+    }
+    10%, 30%, 50%, 70%, 90% {
+      transform: translateX(-5px) rotate(-1deg);
+    }
+    20%, 40%, 60%, 80% {
+      transform: translateX(5px) rotate(1deg);
+    }
+    50% {
+        background-color: hsla(var(--destructive), 0.2);
+    }
+  }
+
+  .animate-shake {
+    animation: shake 0.5s ease-in-out;
+  }
+}

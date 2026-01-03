@@ -16,10 +16,17 @@ export type EquippedItems = {
   accessory: string | null;
 };
 
+export type Question = {
+  text: string;
+  options: string[];
+  correctAnswer: number; // index of the correct option
+};
+
 export type Lesson = {
   id: string;
   title: string;
   description: string;
   xp: number;
   icon: LucideIcon;
+  questions: Question[];
 };

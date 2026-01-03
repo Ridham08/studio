@@ -14,10 +14,12 @@ interface UserContextType {
   unlockedItems: Item[];
   equippedItems: EquippedItems;
   lastLogin: string | null;
-  addXp: (amount: number) => void;
+  addXp: (amount: number, silent?: boolean) => void;
   equipItem: (item: Item) => void;
   claimDailyReward: () => void;
   setEquippedItems: (items: EquippedItems) => void;
+  completedLessons: Set<string>;
+  completeLesson: (lessonId: string) => void;
 }
 
 const UserContext = createContext<UserContextType | undefined>(undefined);
@@ -35,19 +37,22 @@ export const UserProvider = ({ children }: { children: ReactNode }) => {
     accessory: null,
   });
   const [lastLogin, setLastLogin] = useState<string | null>(null);
+  const [completedLessons, setCompletedLessons] = useState(new Set<string>());
 
   useEffect(() => {
     const currentUnlocked = ALL_ITEMS.filter((item) => item.level <= level);
     setUnlockedItems(currentUnlocked);
   }, [level]);
 
-  const addXp = useCallback((amount: number) => {
+  const addXp = useCallback((amount: number, silent = false) => {
     const newXp = xp + amount;
     setXp(newXp);
-    toast({
-      title: `+${amount} XP!`,
-      description: 'Great job!',
-    });
+    if (!silent) {
+        toast({
+          title: `+${amount} XP!`,
+          description: 'Great job!',
+        });
+    }
 
     const newLevel = LEVEL_THRESHOLDS.filter((threshold) => newXp >= threshold).length;
     if (newLevel > level) {
@@ -63,6 +68,10 @@ export const UserProvider = ({ children }: { children: ReactNode }) => {
       });
     }
   }, [xp, level, toast]);
+  
+  const completeLesson = (lessonId: string) => {
+    setCompletedLessons(prev => new Set(prev).add(lessonId));
+  };
 
   const equipItem = (item: Item) => {
     setEquippedItems((prev) => ({ ...prev, [item.type]: item.id }));
@@ -103,6 +112,8 @@ export const UserProvider = ({ children }: { children: ReactNode }) => {
     equipItem,
     claimDailyReward,
     setEquippedItems,
+    completedLessons,
+    completeLesson,
   };
 
   return <UserContext.Provider value={value}>{children}</UserContext.Provider>;

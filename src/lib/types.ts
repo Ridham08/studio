@@ -1,0 +1,25 @@
+import type { LucideIcon } from 'lucide-react';
+
+export type ItemType = 'hat' | 'shirt' | 'shoes' | 'accessory';
+
+export type Item = {
+  id: string;
+  name: string;
+  type: ItemType;
+  level: number;
+};
+
+export type EquippedItems = {
+  hat: string | null;
+  shirt: string | null;
+  shoes: string | null;
+  accessory: string | null;
+};
+
+export type Lesson = {
+  id: string;
+  title: string;
+  description: string;
+  xp: number;
+  icon: LucideIcon;
+};

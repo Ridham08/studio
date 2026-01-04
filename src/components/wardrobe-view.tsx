@@ -14,8 +14,8 @@ import {
 } from '@/components/ui/accordion';
 import type { Item, ItemType } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
-import { Badge } from './ui/badge';
 import { ScrollArea } from './ui/scroll-area';
+import { CLOTHING_MAP } from './character/clothing-map';
 
 export function WardrobeView() {
   const { level, unlockedItems, equippedItems, equipItem, setEquippedItems } = useUser();
@@ -58,7 +58,7 @@ export function WardrobeView() {
   return (
     <div className="grid md:grid-cols-3 gap-8">
       <div className="md:col-span-1 flex flex-col items-center gap-6">
-        <div className="relative">
+        <div className="relative w-48 h-48">
           <CharacterDisplay equippedItems={equippedItems} />
         </div>
         <Button onClick={handleSuggestOutfit} disabled={isPending} className="w-full max-w-xs">
@@ -72,8 +72,8 @@ export function WardrobeView() {
       </div>
 
       <div className="md:col-span-2">
-        <ScrollArea className="h-[50vh] pr-4">
-          <Accordion type="multiple" defaultValue={['shirt']} className="w-full">
+        <ScrollArea className="h-[60vh] pr-4">
+          <Accordion type="multiple" defaultValue={['shirt', 'hat', 'shoes', 'accessory']} className="w-full">
             {itemCategories.map((category) => {
               const categoryItems = unlockedItems.filter(
                 (item) => item.type === category
@@ -87,20 +87,7 @@ export function WardrobeView() {
                     {categoryItems.length > 0 ? (
                       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
                         {categoryItems.map((item: Item) => (
-                          <button
-                            key={item.id}
-                            onClick={() => equipItem(item)}
-                            className={`p-4 rounded-lg border-2 transition-all ${
-                              equippedItems[item.type] === item.id
-                                ? 'border-primary bg-primary/10'
-                                : 'border-transparent hover:border-accent'
-                            }`}
-                          >
-                            <div className="aspect-square bg-muted rounded-md mb-2 flex items-center justify-center text-sm text-muted-foreground">
-                              Preview
-                            </div>
-                            <p className="text-sm font-semibold">{item.name}</p>
-                          </button>
+                          <ItemButton key={item.id} item={item} />
                         ))}
                       </div>
                     ) : (
@@ -118,3 +105,25 @@ export function WardrobeView() {
     </div>
   );
 }
+
+function ItemButton({ item }: { item: Item }) {
+    const { equippedItems, equipItem } = useUser();
+    const ItemComponent = CLOTHING_MAP[item.id];
+    const isEquipped = equippedItems[item.type] === item.id;
+  
+    return (
+      <button
+        onClick={() => equipItem(item)}
+        className={`p-2 rounded-lg border-2 transition-all flex flex-col items-center text-center ${
+          isEquipped
+            ? 'border-primary bg-primary/10'
+            : 'border-transparent hover:border-accent bg-card'
+        }`}
+      >
+        <div className="aspect-square w-20 h-20 bg-muted rounded-md mb-2 flex items-center justify-center relative overflow-hidden">
+           {ItemComponent && <ItemComponent className="absolute inset-0 w-full h-full scale-[2.5] origin-bottom" />}
+        </div>
+        <p className="text-xs font-semibold">{item.name}</p>
+      </button>
+    );
+  }

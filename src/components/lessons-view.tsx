@@ -7,33 +7,20 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { CheckCircle, School } from 'lucide-react';
 import { LessonModal } from './lesson-modal';
-import { PigIcon } from './icons/pig-icon';
+import { CharacterDisplay } from './character-display';
 
 export function LessonsView() {
-  const { completedLessons } = useUser();
+  const { completedLessons, equippedItems } = useUser();
   const [activeLesson, setActiveLesson] = useState<Lesson | null>(null);
-
-  const motivationalQuotes = [
-    "Let's get this bread!",
-    "Time to learn and earn!",
-    "Knowledge is power, and XP!",
-    "You got this!",
-    "Let's make our piggy banks proud!",
-  ];
-  const quote = motivationalQuotes[Math.floor(Math.random() * motivationalQuotes.length)];
-
 
   return (
     <>
-      <div className="mb-8 text-center p-6 bg-card rounded-xl shadow-md border">
-        <div className="flex justify-center items-center gap-4 mb-4">
-           <PigIcon className="h-12 w-12 text-primary" />
-           <div>
-            <h2 className="text-3xl font-bold font-headline tracking-tight text-primary">Welcome to VestEd!</h2>
-            <p className="text-muted-foreground italic">"{quote}" - Chubbs</p>
-          </div>
+      <div className="mb-8 flex flex-col items-center gap-4 text-center">
+        <div className="w-48 h-48">
+          <CharacterDisplay equippedItems={equippedItems} />
         </div>
-        <p className="text-lg">
+        <h2 className="text-3xl font-bold font-headline tracking-tight text-primary">Welcome to VestEd!</h2>
+        <p className="text-lg text-muted-foreground max-w-md">
           Complete lessons to earn XP, level up, and unlock cool new items for your character!
         </p>
       </div>
@@ -44,7 +31,9 @@ export function LessonsView() {
           return (
             <Card key={lesson.id} className="flex flex-col transform hover:-translate-y-1 transition-transform duration-200 ease-in-out">
               <CardHeader className="flex flex-row items-center gap-4">
-                <lesson.icon className="w-10 h-10 text-secondary" />
+                <div className='p-3 rounded-lg bg-accent/20 text-accent-foreground'>
+                   <lesson.icon className="w-8 h-8" />
+                </div>
                 <div>
                   <CardTitle>{lesson.title}</CardTitle>
                   <CardDescription>{lesson.description}</CardDescription>

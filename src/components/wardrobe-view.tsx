@@ -18,7 +18,7 @@ import { ScrollArea } from './ui/scroll-area';
 import { CLOTHING_MAP } from './character/clothing-map';
 
 export function WardrobeView() {
-  const { level, unlockedItems, equippedItems, equipItem, setEquippedItems } = useUser();
+  const { level, unlockedItems, equippedItems, setEquippedItems } = useUser();
   const [isPending, startTransition] = useTransition();
   const { toast } = useToast();
 
@@ -58,7 +58,7 @@ export function WardrobeView() {
   return (
     <div className="grid md:grid-cols-3 gap-8">
       <div className="md:col-span-1 flex flex-col items-center gap-6">
-        <div className="relative w-48 h-48">
+        <div className="relative w-64 h-80">
           <CharacterDisplay equippedItems={equippedItems} />
         </div>
         <Button onClick={handleSuggestOutfit} disabled={isPending} className="w-full max-w-xs">
@@ -81,7 +81,7 @@ export function WardrobeView() {
               return (
                 <AccordionItem value={category} key={category}>
                   <AccordionTrigger className="text-lg capitalize font-headline">
-                    {category}s
+                    {category === 'shoes' ? 'Shoes' : category.endsWith('s') ? `${category}es` : `${category}s`}
                   </AccordionTrigger>
                   <AccordionContent>
                     {categoryItems.length > 0 ? (

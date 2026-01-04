@@ -1,31 +1,32 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import Confetti from 'react-confetti';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { useUser } from '@/context/user-context';
 import type { Lesson } from '@/lib/types';
 import { X, Check, Award, ArrowRight, PartyPopper } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from './ui/card';
+import { useRouter } from 'next/navigation';
 
-interface LessonModalProps {
+interface LessonPageProps {
   lesson: Lesson;
-  onClose: () => void;
 }
 
 type AnswerStatus = 'unanswered' | 'correct' | 'incorrect';
 
-export function LessonModal({ lesson, onClose }: LessonModalProps) {
+export function LessonPage({ lesson }: LessonPageProps) {
   const { addXp, completeLesson } = useUser();
   const { toast } = useToast();
+  const router = useRouter();
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
   const [answerStatus, setAnswerStatus] = useState<AnswerStatus>('unanswered');
   const [shake, setShake] = useState(false);
   const [showConfetti, setShowConfetti] = useState(false);
-  
+
   const currentQuestion = lesson.questions[currentQuestionIndex];
   const isLessonFinished = currentQuestionIndex >= lesson.questions.length;
   const progress = (currentQuestionIndex / lesson.questions.length) * 100;
@@ -49,20 +50,24 @@ export function LessonModal({ lesson, onClose }: LessonModalProps) {
     setAnswerStatus('unanswered');
     setSelectedAnswer(null);
     if (!isLessonFinished) {
-      setCurrentQuestionIndex(prev => prev + 1);
+      setCurrentQuestionIndex((prev) => prev + 1);
     }
   };
-  
+
   const handleFinish = () => {
     addXp(lesson.xp);
     completeLesson(lesson.id);
     toast({
       title: 'Lesson Complete!',
       description: `You've earned ${lesson.xp} XP.`,
-      action: <div className="p-2 rounded-full bg-accent text-accent-foreground"><Award className="h-5 w-5" /></div>
+      action: (
+        <div className="p-2 rounded-full bg-accent text-accent-foreground">
+          <Award className="h-5 w-5" />
+        </div>
+      ),
     });
-    onClose();
-  }
+    router.push('/');
+  };
 
   const getButtonClass = (index: number) => {
     if (answerStatus === 'unanswered') {
@@ -78,22 +83,22 @@ export function LessonModal({ lesson, onClose }: LessonModalProps) {
   };
 
   return (
-    <Dialog open={true} onOpenChange={onClose}>
+    <div className="flex justify-center items-center h-full p-4">
       {showConfetti && <Confetti recycle={false} numberOfPieces={200} />}
-      <DialogContent className={`max-w-xl transition-transform duration-500 ${shake ? 'animate-shake' : ''}`}>
-        <DialogHeader>
-          <DialogTitle className="text-2xl flex items-center gap-2">
+      <Card className={`w-full max-w-xl transition-transform duration-500 ${shake ? 'animate-shake' : ''}`}>
+        <CardHeader>
+          <CardTitle className="text-2xl flex items-center gap-2">
             <lesson.icon className="w-6 h-6 text-primary" />
             {lesson.title}
-          </DialogTitle>
-          <DialogDescription>
+          </CardTitle>
+          <CardDescription>
             Answer the questions to complete the lesson.
-          </DialogDescription>
-        </DialogHeader>
+          </CardDescription>
+        </CardHeader>
         
         <Progress value={progress} className="w-full mt-2" />
 
-        <div className="my-6 min-h-[250px]">
+        <CardContent className="my-6 min-h-[250px]">
           {isLessonFinished ? (
              <div className="text-center flex flex-col items-center justify-center h-full gap-4">
                 <PartyPopper className="w-16 h-16 text-green-500" />
@@ -124,9 +129,9 @@ export function LessonModal({ lesson, onClose }: LessonModalProps) {
               </div>
             </div>
           )}
-        </div>
+        </CardContent>
 
-        <DialogFooter>
+        <CardFooter>
           {isLessonFinished ? (
             <Button onClick={handleFinish} className="w-full">
                 Finish & Claim XP
@@ -142,8 +147,8 @@ export function LessonModal({ lesson, onClose }: LessonModalProps) {
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
           )}
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+        </CardFooter>
+      </Card>
+    </div>
   );
 }

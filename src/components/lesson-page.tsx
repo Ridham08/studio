@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { useUser } from '@/context/user-context';
 import type { Lesson } from '@/lib/types';
-import { X, Check, Award, ArrowRight, PartyPopper } from 'lucide-react';
+import { X, Check, Award, ArrowRight, PartyPopper, ArrowLeft } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from './ui/card';
 import { useRouter } from 'next/navigation';
@@ -87,16 +87,24 @@ export function LessonPage({ lesson }: LessonPageProps) {
       {showConfetti && <Confetti recycle={false} numberOfPieces={200} />}
       <Card className={`w-full max-w-xl transition-transform duration-500 ${shake ? 'animate-shake' : ''}`}>
         <CardHeader>
-          <CardTitle className="text-2xl flex items-center gap-2">
-            <lesson.icon className="w-6 h-6 text-primary" />
-            {lesson.title}
-          </CardTitle>
-          <CardDescription>
-            Answer the questions to complete the lesson.
-          </CardDescription>
+          <div className="flex items-start justify-between gap-4">
+            <div className="flex-1">
+              <CardTitle className="text-2xl flex items-center gap-2 mb-1">
+                <lesson.icon className="w-6 h-6 text-primary" />
+                {lesson.title}
+              </CardTitle>
+              <CardDescription>
+                Answer the questions to complete the lesson.
+              </CardDescription>
+            </div>
+            <Button variant="ghost" size="icon" onClick={() => router.back()} className="shrink-0">
+                <ArrowLeft className="w-5 h-5" />
+                <span className="sr-only">Back</span>
+            </Button>
+          </div>
         </CardHeader>
         
-        <Progress value={progress} className="w-full mt-2" />
+        <Progress value={progress} className="w-full" />
 
         <CardContent className="my-6 min-h-[250px]">
           {isLessonFinished ? (

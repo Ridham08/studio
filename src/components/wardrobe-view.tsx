@@ -81,7 +81,7 @@ export function WardrobeView() {
               return (
                 <AccordionItem value={category} key={category}>
                   <AccordionTrigger className="text-lg capitalize font-headline">
-                    {category === 'shoes' ? 'Shoes' : category.endsWith('s') ? `${category}es` : `${category}s`}
+                    {category === 'shoes' ? 'Shoes' : category === 'accessory' ? 'Accessories' : `${category}s`}
                   </AccordionTrigger>
                   <AccordionContent>
                     {categoryItems.length > 0 ? (

@@ -10,22 +10,33 @@ import { X, Check, Award, ArrowRight, PartyPopper, ArrowLeft } from 'lucide-reac
 import { useToast } from '@/hooks/use-toast';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from './ui/card';
 import { useRouter } from 'next/navigation';
+import { LESSONS } from '@/lib/data';
 
-interface LessonPageProps {
-  lesson: Lesson;
-}
-
-type AnswerStatus = 'unanswered' | 'correct' | 'incorrect';
-
-export function LessonPage({ lesson }: LessonPageProps) {
+export function LessonPage({ lessonId }: { lessonId: string }) {
   const { addXp, completeLesson } = useUser();
   const { toast } = useToast();
   const router = useRouter();
+
+  const lesson = LESSONS.find(l => l.id === lessonId);
+
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
-  const [answerStatus, setAnswerStatus] = useState<AnswerStatus>('unanswered');
+  const [answerStatus, setAnswerStatus] = useState<'unanswered' | 'correct' | 'incorrect'>('unanswered');
   const [shake, setShake] = useState(false);
   const [showConfetti, setShowConfetti] = useState(false);
+
+  if (!lesson) {
+    return (
+        <div className="flex flex-col items-center justify-center h-full gap-4 text-center">
+            <h2 className='text-2xl font-bold'>Lesson not found!</h2>
+            <p className='text-muted-foreground'>Looks like this lesson doesn't exist.</p>
+            <Button onClick={() => router.push('/lessons')}>
+                <ArrowLeft className="mr-2"/>
+                Back to Lessons
+            </Button>
+        </div>
+    )
+  }
 
   const currentQuestion = lesson.questions[currentQuestionIndex];
   const isLessonFinished = currentQuestionIndex >= lesson.questions.length;
@@ -66,7 +77,7 @@ export function LessonPage({ lesson }: LessonPageProps) {
         </div>
       ),
     });
-    router.push('/');
+    router.push('/lessons');
   };
 
   const getButtonClass = (index: number) => {
@@ -97,9 +108,9 @@ export function LessonPage({ lesson }: LessonPageProps) {
                 Answer the questions to complete the lesson.
               </CardDescription>
             </div>
-            <Button variant="ghost" size="icon" onClick={() => router.back()} className="shrink-0">
-                <ArrowLeft className="w-5 h-5" />
-                <span className="sr-only">Back</span>
+            <Button variant="ghost" size="icon" onClick={() => router.push('/lessons')} className="shrink-0">
+                <X className="w-5 h-5" />
+                <span className="sr-only">Close Lesson</span>
             </Button>
           </div>
         </CardHeader>

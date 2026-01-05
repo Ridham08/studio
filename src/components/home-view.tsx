@@ -29,7 +29,7 @@ export function HomeView() {
             <Star className="w-5 h-5 text-yellow-400" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{level}</div>
+            <div className="text-4xl font-extrabold">{level}</div>
           </CardContent>
         </Card>
         <Card className="bg-secondary/30">
@@ -38,8 +38,8 @@ export function HomeView() {
             <Flame className="w-5 h-5 text-orange-500" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold flex items-baseline gap-2">
-              {streak} <span className="text-sm font-normal text-muted-foreground">day{streak !== 1 && 's'}</span>
+            <div className="text-4xl font-extrabold flex items-baseline gap-2">
+              {streak} <span className="text-lg font-bold text-muted-foreground">day{streak !== 1 && 's'}</span>
             </div>
             <p className="text-xs text-muted-foreground">Best: {bestStreak} day{bestStreak !== 1 && 's'}</p>
           </CardContent>

@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { useUser } from '@/context/user-context';
-import { ArrowLeft, Wallet, Repeat, Award } from 'lucide-react';
+import { ArrowLeft, Wallet, Repeat, Award, ArrowRight } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 
 type GameState = 'playing' | 'won' | 'lost';
@@ -36,17 +36,6 @@ export function BudgetingChallenge() {
     const progress = (eventIndex / EVENTS.length) * 100;
     const currentEvent = EVENTS[eventIndex];
 
-    useEffect(() => {
-        if (gameState === 'playing' && currentEvent && !currentEvent.isChoice) {
-            const timer = setTimeout(() => {
-                setBalance(prev => prev - currentEvent.cost);
-                goToNextEvent();
-            }, 1500);
-            return () => clearTimeout(timer);
-        }
-    }, [eventIndex, gameState, currentEvent]);
-
-
     const handleChoice = (spend: boolean) => {
         const event = EVENTS[eventIndex];
         if (spend) {
@@ -55,17 +44,14 @@ export function BudgetingChallenge() {
         goToNextEvent();
     };
 
+    const handleMandatoryExpense = () => {
+        setBalance(prev => prev - currentEvent.cost);
+        goToNextEvent();
+    }
+
     const goToNextEvent = () => {
         if (eventIndex + 1 >= EVENTS.length) {
-            // This check needs to use the most up-to-date balance.
-            // Since setState is async, we calculate it directly.
-            const event = EVENTS[eventIndex];
-            const finalBalance = balance - (event.isChoice ? 0 : event.cost); // Re-check last event if it was automatic
-            
-            // A better way is to check the balance *after* the next state is set.
-            // We can do that by passing a function to setEventIndex and checking there.
             setEventIndex(prev => prev + 1);
-
         } else {
             setEventIndex(prev => prev + 1);
         }
@@ -73,6 +59,8 @@ export function BudgetingChallenge() {
 
     // Check for game over condition
     useEffect(() => {
+        if (gameState !== 'playing') return;
+
         if (eventIndex >= EVENTS.length) {
              if (balance >= 0) {
                 setGameState('won');
@@ -80,8 +68,10 @@ export function BudgetingChallenge() {
             } else {
                 setGameState('lost');
             }
+        } else if (balance < 0) {
+            setGameState('lost');
         }
-    }, [eventIndex, balance, addXp]);
+    }, [eventIndex, balance, addXp, gameState]);
     
     const restartGame = () => {
         setBalance(INITIAL_BALANCE);
@@ -116,11 +106,16 @@ export function BudgetingChallenge() {
         return (
             <div className="text-center">
                  <p className="text-lg mb-4">{currentEvent?.description}</p>
-                {currentEvent?.isChoice && (
+                {currentEvent?.isChoice ? (
                     <div className="flex justify-center gap-4">
                         <Button onClick={() => handleChoice(true)} variant="destructive">Spend ${currentEvent.cost}</Button>
                         <Button onClick={() => handleChoice(false)} variant="secondary">Save</Button>
                     </div>
+                ) : (
+                    <Button onClick={handleMandatoryExpense}>
+                        Pay ${currentEvent.cost}
+                        <ArrowRight className="ml-2" />
+                    </Button>
                 )}
             </div>
         )

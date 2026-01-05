@@ -26,8 +26,6 @@ export function LeaderboardView() {
         user.name === 'You' ? { name: 'You', xp, level } : user
     ).sort((a, b) => b.xp - a.xp);
 
-    const userRank = leaderboardData.findIndex(user => user.name === 'You') + 1;
-
   return (
     <div className="flex flex-col gap-6 h-full">
       <div className="text-center">
@@ -80,16 +78,6 @@ export function LeaderboardView() {
             </Card>
         </div>
       </div>
-
-      <Card className="bg-primary text-primary-foreground sticky bottom-20">
-        <CardContent className="p-4 flex items-center justify-between">
-            <div className='flex items-center gap-4'>
-                <div className="font-bold text-2xl w-10 text-center">{userRank}</div>
-                <div className='text-xl font-semibold'>Your Ranking</div>
-            </div>
-            <div className="text-lg font-bold">{xp.toLocaleString()} XP</div>
-        </CardContent>
-      </Card>
     </div>
   );
 }

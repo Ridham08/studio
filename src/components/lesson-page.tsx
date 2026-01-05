@@ -115,7 +115,9 @@ export function LessonPage({ lessonId }: { lessonId: string }) {
           </div>
         </CardHeader>
         
-        <Progress value={progress} className="w-full" />
+        <div className="px-6">
+          <Progress value={progress} />
+        </div>
 
         <CardContent className="my-6 min-h-[250px]">
           {isLessonFinished ? (

@@ -10,14 +10,7 @@ import {
   CardTitle,
   CardFooter
 } from '@/components/ui/card';
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '@/components/ui/table';
+import { Input } from '@/components/ui/input';
 import {
   LineChart,
   Line,
@@ -28,7 +21,6 @@ import {
 } from 'recharts';
 import { useToast } from '@/hooks/use-toast';
 import { ArrowLeft, Banknote, Briefcase, Plus, Minus, ArrowUp, ArrowDown } from 'lucide-react';
-import { useUser } from '@/context/user-context';
 
 type Stock = {
   symbol: string;
@@ -55,6 +47,7 @@ export function StockSimulator() {
   const [cash, setCash] = useState(STARTING_CASH);
   const [portfolio, setPortfolio] = useState<Record<string, number>>({});
   const [day, setDay] = useState(0);
+  const [tradeAmounts, setTradeAmounts] = useState<Record<string, string>>({});
 
   useEffect(() => {
     // Initialize stocks on client
@@ -93,9 +86,14 @@ export function StockSimulator() {
     );
   };
   
-  const buyStock = (symbol: string, amount: number) => {
+  const handleAmountChange = (symbol: string, value: string) => {
+    setTradeAmounts(prev => ({ ...prev, [symbol]: value }));
+  };
+
+  const buyStock = (symbol: string) => {
+    const amount = parseInt(tradeAmounts[symbol] || '1', 10);
     const stock = stocks.find(s => s.symbol === symbol);
-    if (!stock || amount <= 0) return;
+    if (!stock || !amount || amount <= 0) return;
     const cost = stock.price * amount;
     if (cash >= cost) {
       setCash(c => c - cost);
@@ -116,12 +114,13 @@ export function StockSimulator() {
     }
   };
 
-  const sellStock = (symbol: string, amount: number) => {
+  const sellStock = (symbol: string) => {
+    const amount = parseInt(tradeAmounts[symbol] || '1', 10);
     const stock = stocks.find(s => s.symbol === symbol);
-    if (!stock || amount <= 0 || (portfolio[symbol] || 0) < amount) {
+    if (!stock || !amount || amount <= 0 || (portfolio[symbol] || 0) < amount) {
        toast({
         title: 'Invalid Sale',
-        description: `You do not own enough shares of ${symbol}.`,
+        description: `You do not own enough shares of ${symbol} to sell ${amount}.`,
         variant: 'destructive',
       });
       return;
@@ -219,9 +218,17 @@ export function StockSimulator() {
                                             </p>
                                         </div>
                                     </div>
-                                    <div className="flex gap-2">
-                                        <Button size="sm" variant="outline" onClick={() => sellStock(stock.symbol, 1)}><Minus/> Sell</Button>
-                                        <Button size="sm" onClick={() => buyStock(stock.symbol, 1)}><Plus/> Buy</Button>
+                                    <div className="flex items-center gap-2">
+                                        <Input 
+                                            type="number" 
+                                            className="w-20 h-9" 
+                                            placeholder="1"
+                                            value={tradeAmounts[stock.symbol] || ''}
+                                            onChange={(e) => handleAmountChange(stock.symbol, e.target.value)}
+                                            min="1"
+                                        />
+                                        <Button size="sm" variant="outline" onClick={() => sellStock(stock.symbol)}><Minus/> Sell</Button>
+                                        <Button size="sm" onClick={() => buyStock(stock.symbol)}><Plus/> Buy</Button>
                                     </div>
                                 </div>
                             </CardHeader>

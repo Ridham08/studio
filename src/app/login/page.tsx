@@ -18,7 +18,11 @@ export default function LoginPage() {
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
     // Fake login logic
-    router.push('/home');
+    if (role === 'teacher') {
+      router.push('/teacher/dashboard');
+    } else {
+      router.push('/home');
+    }
   };
 
   if (!role) {
@@ -74,7 +78,7 @@ export default function LoginPage() {
           <CardContent className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
-              <Input id="email" type="email" placeholder="m@example.com" required />
+              <Input id="email" type="email" placeholder={role === 'teacher' ? 'teacher@example.com' : 'm@example.com'} required />
             </div>
             <div className="space-y-2">
               <Label htmlFor="password">Password</Label>

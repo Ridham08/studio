@@ -1,4 +1,4 @@
-import type { Item, Lesson, Assignment } from '@/lib/types';
+import type { Item, Lesson, Assignment, Student } from '@/lib/types';
 import {
   Landmark,
   CreditCard,
@@ -178,4 +178,13 @@ export const ASSIGNMENTS: Assignment[] = [
         lessonId: 'l1',
         dueDate: getFutureDate(7), // Due in 7 days
     },
+];
+
+export const STUDENTS: Student[] = [
+    { id: 'student1', name: 'Alex Johnson', progress: 80, completedAssignments: 4 },
+    { id: 'student2', name: 'Brianna Smith', progress: 95, completedAssignments: 5 },
+    { id: 'student3', name: 'Chris Lee', progress: 60, completedAssignments: 3 },
+    { id: 'student4', name: 'Diana Garcia', progress: 75, completedAssignments: 4 },
+    { id: 'student5', name: 'Ethan Martinez', progress: 40, completedAssignments: 2 },
+    { id: 'student6', name: 'Fiona Chen', progress: 100, completedAssignments: 5 },
 ];

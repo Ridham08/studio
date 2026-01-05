@@ -36,3 +36,10 @@ export type Assignment = {
     lessonId: string;
     dueDate: string; // ISO 8601 date string
 };
+
+export type Student = {
+    id: string;
+    name: string;
+    progress: number; // Overall percentage
+    completedAssignments: number;
+}

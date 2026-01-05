@@ -11,12 +11,19 @@ import { useToast } from '@/hooks/use-toast';
 const GRID_SIZE = 20;
 const TILE_SIZE = 20; // in pixels
 const INITIAL_SNAKE = [{ x: 10, y: 10 }];
+const INITIAL_FOOD = { x: 15, y: 15 };
 const INITIAL_SPEED = 200; // ms
 
-const getRandomCoordinate = () => ({
-  x: Math.floor(Math.random() * GRID_SIZE),
-  y: Math.floor(Math.random() * GRID_SIZE),
-});
+const getRandomCoordinate = (snake: {x: number, y: number}[]) => {
+  let newFoodPosition;
+  do {
+    newFoodPosition = {
+      x: Math.floor(Math.random() * GRID_SIZE),
+      y: Math.floor(Math.random() * GRID_SIZE),
+    };
+  } while (snake.some(segment => segment.x === newFoodPosition.x && segment.y === newFoodPosition.y));
+  return newFoodPosition;
+};
 
 export function SnakeGame() {
   const router = useRouter();
@@ -24,15 +31,21 @@ export function SnakeGame() {
   const { toast } = useToast();
   
   const [snake, setSnake] = useState(INITIAL_SNAKE);
-  const [food, setFood] = useState(getRandomCoordinate());
+  const [food, setFood] = useState(INITIAL_FOOD);
   const [direction, setDirection] = useState<'UP' | 'DOWN' | 'LEFT' | 'RIGHT'>('RIGHT');
   const [speed, setSpeed] = useState<number | null>(null);
   const [isGameOver, setIsGameOver] = useState(false);
   const [score, setScore] = useState(0);
 
+  useEffect(() => {
+    // Ensure random food position is set only on the client after initial render
+    setFood(getRandomCoordinate(snake));
+  }, []); // Empty dependency array means this runs once on mount.
+
   const startGame = () => {
-    setSnake(INITIAL_SNAKE);
-    setFood(getRandomCoordinate());
+    const startSnake = INITIAL_SNAKE;
+    setSnake(startSnake);
+    setFood(getRandomCoordinate(startSnake));
     setDirection('RIGHT');
     setIsGameOver(false);
     setScore(0);
@@ -95,11 +108,7 @@ export function SnakeGame() {
     // Food collision
     if (head.x === food.x && head.y === food.y) {
       setScore(s => s + 10);
-      let newFoodPosition;
-      do {
-        newFoodPosition = getRandomCoordinate();
-      } while (newSnake.some(segment => segment.x === newFoodPosition.x && segment.y === newFoodPosition.y));
-      setFood(newFoodPosition);
+      setFood(getRandomCoordinate(newSnake));
       setSpeed(s => Math.max(50, (s || INITIAL_SPEED) * 0.95)); // Increase speed
     } else {
       newSnake.pop();
@@ -115,16 +124,23 @@ export function SnakeGame() {
   }, [snake, speed, gameLoop]);
 
   const handleGameOver = useCallback(() => {
-    addXp(score, true);
-    toast({
-        title: "Game Over!",
-        description: `You collected ${score / 10} coins and earned ${score} XP.`,
-        action: (
-          <div className="p-2 rounded-full bg-accent text-accent-foreground">
-            <Award className="h-5 w-5" />
-          </div>
-        ),
-    });
+    if(score > 0) {
+        addXp(score, true);
+        toast({
+            title: "Game Over!",
+            description: `You collected ${score / 10} coins and earned ${score} XP.`,
+            action: (
+              <div className="p-2 rounded-full bg-accent text-accent-foreground">
+                <Award className="h-5 w-5" />
+              </div>
+            ),
+        });
+    } else {
+        toast({
+            title: "Game Over!",
+            description: `Your score was ${score}. Better luck next time!`,
+        });
+    }
   }, [addXp, score, toast]);
 
   useEffect(() => {

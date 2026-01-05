@@ -20,7 +20,9 @@ import {
 import { Progress } from '@/components/ui/progress';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
-import { Users, BookOpen, Lock, Unlock } from 'lucide-react';
+import { Users, BookOpen, Lock, Unlock, Eye } from 'lucide-react';
+import { Button } from './ui/button';
+import Link from 'next/link';
 
 type LessonAssignmentState = {
   [lessonId: string]: boolean;
@@ -63,7 +65,8 @@ export function TeacherView() {
                 <TableRow>
                   <TableHead>Student Name</TableHead>
                   <TableHead>Progress</TableHead>
-                  <TableHead className="text-right">Assignments</TableHead>
+                  <TableHead>Assignments</TableHead>
+                  <TableHead className="text-right">Actions</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -76,8 +79,16 @@ export function TeacherView() {
                         <span>{student.progress}%</span>
                       </div>
                     </TableCell>
-                    <TableCell className="text-right">
+                    <TableCell>
                       {student.completedAssignments} / {LESSONS.length}
+                    </TableCell>
+                    <TableCell className="text-right">
+                        <Button asChild variant="outline" size="sm">
+                            <Link href={`/teacher/student/${student.id}`}>
+                                <Eye className="mr-2 h-4 w-4" />
+                                View
+                            </Link>
+                        </Button>
                     </TableCell>
                   </TableRow>
                 ))}

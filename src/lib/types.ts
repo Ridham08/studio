@@ -42,4 +42,13 @@ export type Student = {
     name: string;
     progress: number; // Overall percentage
     completedAssignments: number;
+    level: number;
+    xp: number;
+}
+
+export type StudentPerformance = {
+    studentId: string;
+    lessonId: string;
+    // Question index -> Answer index
+    answers: Record<number, number>; 
 }

@@ -1,4 +1,4 @@
-import type { Item, Lesson, Assignment, Student } from '@/lib/types';
+import type { Item, Lesson, Assignment, Student, StudentPerformance } from '@/lib/types';
 import {
   Landmark,
   CreditCard,
@@ -181,10 +181,33 @@ export const ASSIGNMENTS: Assignment[] = [
 ];
 
 export const STUDENTS: Student[] = [
-    { id: 'student1', name: 'Alex Johnson', progress: 80, completedAssignments: 4 },
-    { id: 'student2', name: 'Brianna Smith', progress: 95, completedAssignments: 5 },
-    { id: 'student3', name: 'Chris Lee', progress: 60, completedAssignments: 3 },
-    { id: 'student4', name: 'Diana Garcia', progress: 75, completedAssignments: 4 },
-    { id: 'student5', name: 'Ethan Martinez', progress: 40, completedAssignments: 2 },
-    { id: 'student6', name: 'Fiona Chen', progress: 100, completedAssignments: 5 },
+    { id: 'student1', name: 'Alex Johnson', progress: 80, completedAssignments: 4, level: 7, xp: 7500 },
+    { id: 'student2', name: 'Brianna Smith', progress: 95, completedAssignments: 5, level: 8, xp: 9200 },
+    { id: 'student3', name: 'Chris Lee', progress: 60, completedAssignments: 3, level: 5, xp: 3100 },
+    { id: 'student4', name: 'Diana Garcia', progress: 75, completedAssignments: 4, level: 6, xp: 5500 },
+    { id: 'student5', name: 'Ethan Martinez', progress: 40, completedAssignments: 2, level: 3, xp: 850 },
+    { id: 'student6', name: 'Fiona Chen', progress: 100, completedAssignments: 5, level: 8, xp: 11000 },
+];
+
+export const STUDENT_PERFORMANCE: StudentPerformance[] = [
+    // Alex Johnson's performance
+    { studentId: 'student1', lessonId: 'l1', answers: { 0: 0, 1: 1 } }, // All correct
+    { studentId: 'student1', lessonId: 'l2', answers: { 0: 2, 1: 1, 2: 1 } }, // All correct
+    { studentId: 'student1', lessonId: 'l3', answers: { 0: 1, 1: 0 } }, // One wrong
+    { studentId: 'student1', lessonId: 'l4', answers: { 0: 3, 1: 2 } }, // All correct
+    // Brianna Smith
+    { studentId: 'student2', lessonId: 'l1', answers: { 0: 0, 1: 1 } },
+    { studentId: 'student2', lessonId: 'l2', answers: { 0: 2, 1: 1, 2: 1 } },
+    { studentId: 'student2', lessonId: 'l3', answers: { 0: 1, 1: 1 } },
+    { studentId: 'student2', lessonId: 'l4', answers: { 0: 3, 1: 2 } },
+    { studentId: 'student2', lessonId: 'l5', answers: { 0: 1, 1: 0, 2: 1 } },
+    // Chris Lee
+    { studentId: 'student3', lessonId: 'l1', answers: { 0: 1, 1: 1 } }, // One wrong
+    { studentId: 'student3', lessonId: 'l4', answers: { 0: 0, 1: 2 } }, // One wrong
+    { studentId: 'student3', lessonId: 'l6', answers: { 0: 1, 1: 0 } }, // All correct
+     // Diana Garcia
+    { studentId: 'student4', lessonId: 'l1', answers: { 0: 0, 1: 1 } },
+    { studentId: 'student4', lessonId: 'l2', answers: { 0: 2, 1: 0, 2: 1 } }, // One wrong
+    { studentId: 'student4', lessonId: 'l3', answers: { 0: 1, 1: 1 } },
+    { studentId: 'student4', lessonId: 'l4', answers: { 0: 3, 1: 2 } },
 ];

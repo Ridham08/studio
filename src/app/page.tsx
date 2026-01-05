@@ -1,20 +1,18 @@
 'use client';
 
-import { Dashboard } from '@/components/dashboard';
-import { HomeView } from '@/components/home-view';
-import { UserProvider } from '@/context/user-context';
-import { Suspense } from 'react';
+import { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 
-export default function HomePage() {
+export default function RootPage() {
+  const router = useRouter();
+
+  useEffect(() => {
+    router.replace('/home');
+  }, [router]);
+
   return (
-    <main className="h-full">
-      <UserProvider>
-        <Suspense>
-          <Dashboard>
-            <HomeView />
-          </Dashboard>
-        </Suspense>
-      </UserProvider>
-    </main>
+    <div className="flex h-full w-full items-center justify-center bg-background">
+      <p>Loading...</p>
+    </div>
   );
 }

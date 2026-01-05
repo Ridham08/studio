@@ -44,7 +44,7 @@ export function Dashboard({children}: {children?: ReactNode}) {
       </main>
       <footer className="fixed bottom-0 left-0 right-0 bg-card border-t shadow-t-lg z-20">
         <div className="grid grid-cols-5 max-w-lg mx-auto">
-          <NavItem href="/" icon={Home} label="Home" />
+          <NavItem href="/home" icon={Home} label="Home" />
           <NavItem href="/lessons" icon={BookOpen} label="Lessons" />
           <NavItem href="/wardrobe" icon={Shirt} label="Wardrobe" />
           <NavItem href="/levels" icon={Route} label="Level Path" />

@@ -7,6 +7,7 @@ import { useUser } from '@/context/user-context';
 import { ArrowLeft, Repeat, DollarSign, Award } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
+import { CoinIcon } from './icons/coin-icon';
 
 const GRID_SIZE = 20;
 const TILE_SIZE = 20; // in pixels
@@ -39,7 +40,7 @@ export function SnakeGame() {
 
   useEffect(() => {
     // Ensure random food position is set only on the client after initial render
-    setFood(getRandomCoordinate(snake));
+    setFood(getRandomCoordinate(INITIAL_SNAKE));
   }, []); // Empty dependency array means this runs once on mount.
 
   const startGame = () => {
@@ -195,7 +196,7 @@ export function SnakeGame() {
               className="flex items-center justify-center text-yellow-500"
               style={{ gridColumn: food.x + 1, gridRow: food.y + 1 }}
             >
-                <DollarSign />
+                <CoinIcon className="w-5 h-5" />
             </div>
              {isGameOver && (
                 <div 

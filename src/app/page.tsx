@@ -1,17 +1,18 @@
+
 'use client';
 
-import { Dashboard } from '@/components/dashboard';
+import { LessonsView } from '@/components/lessons-view';
 import { UserProvider } from '@/context/user-context';
-import { Suspense } from 'react';
+import { Dashboard } from '@/components/dashboard';
 
 export default function Home() {
   return (
     <main className="h-full">
-      <UserProvider>
-        <Suspense>
-          <Dashboard />
-        </Suspense>
-      </UserProvider>
+       <UserProvider>
+          <Dashboard>
+            <LessonsView />
+          </Dashboard>
+        </UserProvider>
     </main>
   );
 }

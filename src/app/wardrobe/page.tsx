@@ -1,6 +1,7 @@
 'use client';
 
 import { Dashboard } from '@/components/dashboard';
+import { WardrobeView } from '@/components/wardrobe-view';
 import { UserProvider } from '@/context/user-context';
 import { Suspense } from 'react';
 
@@ -9,7 +10,9 @@ export default function WardrobePage() {
     <main className="h-full">
       <UserProvider>
         <Suspense>
-          <Dashboard />
+          <Dashboard>
+            <WardrobeView />
+          </Dashboard>
         </Suspense>
       </UserProvider>
     </main>

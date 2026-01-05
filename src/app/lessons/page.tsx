@@ -1,6 +1,7 @@
 'use client';
 
 import { Dashboard } from '@/components/dashboard';
+import { LessonsView } from '@/components/lessons-view';
 import { UserProvider } from '@/context/user-context';
 import { Suspense } from 'react';
 
@@ -9,7 +10,9 @@ export default function LessonsPage() {
     <main className="h-full">
       <UserProvider>
         <Suspense>
-          <Dashboard />
+          <Dashboard>
+            <LessonsView />
+          </Dashboard>
         </Suspense>
       </UserProvider>
     </main>

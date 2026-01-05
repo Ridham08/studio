@@ -1,13 +1,12 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { useUser } from '@/context/user-context';
 import { ArrowLeft, Wallet, Repeat, Award } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-import { useToast } from '@/hooks/use-toast';
 
 type GameState = 'playing' | 'won' | 'lost';
 type Event = {
@@ -31,11 +30,22 @@ const EVENTS: Event[] = [
 export function BudgetingChallenge() {
     const router = useRouter();
     const { addXp } = useUser();
-    const { toast } = useToast();
     const [balance, setBalance] = useState(INITIAL_BALANCE);
     const [eventIndex, setEventIndex] = useState(0);
     const [gameState, setGameState] = useState<GameState>('playing');
     const progress = (eventIndex / EVENTS.length) * 100;
+    const currentEvent = EVENTS[eventIndex];
+
+    useEffect(() => {
+        if (gameState === 'playing' && currentEvent && !currentEvent.isChoice) {
+            const timer = setTimeout(() => {
+                setBalance(prev => prev - currentEvent.cost);
+                goToNextEvent();
+            }, 1500);
+            return () => clearTimeout(timer);
+        }
+    }, [eventIndex, gameState, currentEvent]);
+
 
     const handleChoice = (spend: boolean) => {
         const event = EVENTS[eventIndex];
@@ -47,16 +57,31 @@ export function BudgetingChallenge() {
 
     const goToNextEvent = () => {
         if (eventIndex + 1 >= EVENTS.length) {
-            if (balance >= 0) {
-                setGameState('won');
-                addXp(50);
-            } else {
-                setGameState('lost');
-            }
+            // This check needs to use the most up-to-date balance.
+            // Since setState is async, we calculate it directly.
+            const event = EVENTS[eventIndex];
+            const finalBalance = balance - (event.isChoice ? 0 : event.cost); // Re-check last event if it was automatic
+            
+            // A better way is to check the balance *after* the next state is set.
+            // We can do that by passing a function to setEventIndex and checking there.
+            setEventIndex(prev => prev + 1);
+
         } else {
             setEventIndex(prev => prev + 1);
         }
     };
+
+    // Check for game over condition
+    useEffect(() => {
+        if (eventIndex >= EVENTS.length) {
+             if (balance >= 0) {
+                setGameState('won');
+                addXp(50, true);
+            } else {
+                setGameState('lost');
+            }
+        }
+    }, [eventIndex, balance, addXp]);
     
     const restartGame = () => {
         setBalance(INITIAL_BALANCE);
@@ -64,15 +89,6 @@ export function BudgetingChallenge() {
         setGameState('playing');
     }
 
-    const currentEvent = EVENTS[eventIndex];
-
-     // Auto-progress non-choice events
-    if (currentEvent && !currentEvent.isChoice && gameState === 'playing') {
-        const newBalance = balance - currentEvent.cost;
-        setBalance(newBalance);
-        // Use a timeout to give the user a moment to read the event
-        setTimeout(() => goToNextEvent(), 1500); 
-    }
 
     const renderGameState = () => {
         if (gameState === 'won') {
@@ -99,8 +115,8 @@ export function BudgetingChallenge() {
         }
         return (
             <div className="text-center">
-                 <p className="text-lg mb-4">{currentEvent.description}</p>
-                {currentEvent.isChoice && (
+                 <p className="text-lg mb-4">{currentEvent?.description}</p>
+                {currentEvent?.isChoice && (
                     <div className="flex justify-center gap-4">
                         <Button onClick={() => handleChoice(true)} variant="destructive">Spend ${currentEvent.cost}</Button>
                         <Button onClick={() => handleChoice(false)} variant="secondary">Save</Button>

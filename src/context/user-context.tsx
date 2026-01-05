@@ -11,6 +11,7 @@ interface UserContextType {
   xp: number;
   level: number;
   streak: number;
+  bestStreak: number;
   unlockedItems: Item[];
   equippedItems: EquippedItems;
   lastLogin: string | null;
@@ -29,6 +30,7 @@ export const UserProvider = ({ children }: { children: ReactNode }) => {
   const [xp, setXp] = useState(0);
   const [level, setLevel] = useState(1);
   const [streak, setStreak] = useState(0);
+  const [bestStreak, setBestStreak] = useState(0);
   const [unlockedItems, setUnlockedItems] = useState<Item[]>([]);
   const [equippedItems, setEquippedItems] = useState<EquippedItems>({
     hat: null,
@@ -84,6 +86,9 @@ export const UserProvider = ({ children }: { children: ReactNode }) => {
         yesterday.setDate(yesterday.getDate() - 1);
         const newStreak = lastLogin === yesterday.toDateString() ? streak + 1 : 1;
         setStreak(newStreak);
+        if (newStreak > bestStreak) {
+            setBestStreak(newStreak);
+        }
         setLastLogin(today);
         const rewardXp = 25 + newStreak * 5;
         addXp(rewardXp);
@@ -105,6 +110,7 @@ export const UserProvider = ({ children }: { children: ReactNode }) => {
     xp,
     level,
     streak,
+    bestStreak,
     unlockedItems,
     equippedItems,
     lastLogin,

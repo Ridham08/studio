@@ -9,7 +9,7 @@ import Link from 'next/link';
 import { formatDistanceToNow, parseISO } from 'date-fns';
 
 export function HomeView() {
-  const { level, streak, completedLessons } = useUser();
+  const { level, streak, bestStreak, completedLessons } = useUser();
 
   return (
     <div className="flex flex-col gap-8">
@@ -38,7 +38,10 @@ export function HomeView() {
             <Flame className="w-5 h-5 text-orange-500" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{streak} day{streak !== 1 && 's'}</div>
+            <div className="text-2xl font-bold flex items-baseline gap-2">
+              {streak} <span className="text-sm font-normal text-muted-foreground">day{streak !== 1 && 's'}</span>
+            </div>
+            <p className="text-xs text-muted-foreground">Best: {bestStreak} day{bestStreak !== 1 && 's'}</p>
           </CardContent>
         </Card>
       </div>

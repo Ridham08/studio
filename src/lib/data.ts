@@ -1,4 +1,4 @@
-import type { Item, Lesson } from '@/lib/types';
+import type { Item, Lesson, Assignment } from '@/lib/types';
 import {
   Landmark,
   CreditCard,
@@ -152,4 +152,30 @@ export const LESSONS: Lesson[] = [
         }
     ]
   },
+];
+
+
+const today = new Date();
+const getFutureDate = (days: number) => {
+    const date = new Date();
+    date.setDate(today.getDate() + days);
+    return date.toISOString();
+}
+
+export const ASSIGNMENTS: Assignment[] = [
+    {
+        id: 'as1',
+        lessonId: 'l2',
+        dueDate: getFutureDate(3), // Due in 3 days
+    },
+    {
+        id: 'as2',
+        lessonId: 'l5',
+        dueDate: getFutureDate(-2), // Overdue by 2 days
+    },
+    {
+        id: 'as3',
+        lessonId: 'l1',
+        dueDate: getFutureDate(7), // Due in 7 days
+    },
 ];

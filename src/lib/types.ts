@@ -30,3 +30,9 @@ export type Lesson = {
   icon: LucideIcon;
   questions: Question[];
 };
+
+export type Assignment = {
+    id: string;
+    lessonId: string;
+    dueDate: string; // ISO 8601 date string
+};

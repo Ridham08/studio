@@ -8,7 +8,7 @@ import { LevelPathView } from '@/components/level-path-view';
 import { LeaderboardView } from '@/components/leaderboard-view';
 import { LessonsView } from '@/components/lessons-view';
 
-import { BookOpen, Shirt, Trophy, Route } from 'lucide-react';
+import { BookOpen, Shirt, Trophy, Route, Home } from 'lucide-react';
 
 export function Dashboard({children}: {children?: ReactNode}) {
   const pathname = usePathname();
@@ -22,7 +22,7 @@ export function Dashboard({children}: {children?: ReactNode}) {
     icon: React.ElementType;
     label: string;
   }) => {
-    const isActive = pathname === href || (href === '/lessons' && pathname === '/');
+    const isActive = pathname === href;
     return (
       <Link
         href={href}
@@ -43,7 +43,8 @@ export function Dashboard({children}: {children?: ReactNode}) {
         {children}
       </main>
       <footer className="fixed bottom-0 left-0 right-0 bg-card border-t shadow-t-lg z-20">
-        <div className="grid grid-cols-4 max-w-lg mx-auto">
+        <div className="grid grid-cols-5 max-w-lg mx-auto">
+          <NavItem href="/" icon={Home} label="Home" />
           <NavItem href="/lessons" icon={BookOpen} label="Lessons" />
           <NavItem href="/wardrobe" icon={Shirt} label="Wardrobe" />
           <NavItem href="/levels" icon={Route} label="Level Path" />

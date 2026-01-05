@@ -1,18 +1,20 @@
-
 'use client';
 
-import { LessonsView } from '@/components/lessons-view';
-import { UserProvider } from '@/context/user-context';
 import { Dashboard } from '@/components/dashboard';
+import { HomeView } from '@/components/home-view';
+import { UserProvider } from '@/context/user-context';
+import { Suspense } from 'react';
 
-export default function Home() {
+export default function HomePage() {
   return (
     <main className="h-full">
-       <UserProvider>
+      <UserProvider>
+        <Suspense>
           <Dashboard>
-            <LessonsView />
+            <HomeView />
           </Dashboard>
-        </UserProvider>
+        </Suspense>
+      </UserProvider>
     </main>
   );
 }

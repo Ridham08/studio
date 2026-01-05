@@ -70,7 +70,7 @@ export function Dashboard() {
           <NavItem href="/lessons" icon={BookOpen} label="Lessons" />
           <NavItem href="/wardrobe" icon={Shirt} label="Wardrobe" />
           <NavItem href="/levels" icon={Route} label="Level Path" />
-          <NavItem href="/leaderboard" icon={Trophy} label="Leaders" />
+          <NavItem href="/leaderboard" icon={Trophy} label="Leaderboard" />
         </div>
       </footer>
     </div>

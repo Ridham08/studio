@@ -6,6 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { useUser } from '@/context/user-context';
 import { ArrowLeft, Repeat, DollarSign, Award } from 'lucide-react';
 import { useRouter } from 'next/navigation';
+import { useToast } from '@/hooks/use-toast';
 
 const GRID_SIZE = 20;
 const TILE_SIZE = 20; // in pixels
@@ -20,6 +21,7 @@ const getRandomCoordinate = () => ({
 export function SnakeGame() {
   const router = useRouter();
   const { addXp } = useUser();
+  const { toast } = useToast();
   
   const [snake, setSnake] = useState(INITIAL_SNAKE);
   const [food, setFood] = useState(getRandomCoordinate());
@@ -112,7 +114,7 @@ export function SnakeGame() {
     return () => clearInterval(interval);
   }, [snake, speed, gameLoop]);
 
-  const handleGameOver = () => {
+  const handleGameOver = useCallback(() => {
     addXp(score, true);
     toast({
         title: "Game Over!",
@@ -123,13 +125,13 @@ export function SnakeGame() {
           </div>
         ),
     });
-  }
+  }, [addXp, score, toast]);
 
   useEffect(() => {
       if(isGameOver) {
           handleGameOver();
       }
-  }, [isGameOver])
+  }, [isGameOver, handleGameOver])
 
   return (
     <div className="flex justify-center items-center h-full p-4">

@@ -4,47 +4,47 @@
 
 @layer base {
   :root {
-    --background: 210 40% 98%;
-    --foreground: 222 84% 4.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 222 84% 4.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222 84% 4.9%;
-    --primary: 22 95% 50%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 210 40% 90%;
-    --secondary-foreground: 222 84% 4.9%;
-    --muted: 210 40% 94%;
-    --muted-foreground: 215 20% 45%;
-    --accent: 195 90% 50%;
-    --accent-foreground: 0 0% 100%;
+    --background: 44 23% 90%; /* Light Gray - #CDDECB */
+    --foreground: 147 51% 12%; /* Dark Green Jungle - #122B1D */
+    --card: 44 23% 94%; /* Slightly lighter gray for cards */
+    --card-foreground: 147 51% 12%;
+    --popover: 44 23% 94%;
+    --popover-foreground: 147 51% 12%;
+    --primary: 153 23% 41%; /* William Hooker's Green - #537E72 */
+    --primary-foreground: 44 23% 94%;
+    --secondary: 95 44% 74%; /* Pistachio - #9CC97F */
+    --secondary-foreground: 147 51% 12%;
+    --muted: 153 23% 80%;
+    --muted-foreground: 153 23% 30%;
+    --accent: 199 29% 65%; /* Pewter Blue - #90B7BF */
+    --accent-foreground: 147 51% 12%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
-    --ring: 22 95% 50%;
+    --border: 153 23% 75%;
+    --input: 153 23% 75%;
+    --ring: 199 29% 65%;
     --radius: 1.25rem;
   }
   .dark {
-    --background: 222 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 222 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 22 95% 50%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 217 32% 17%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217 32% 17%;
-    --muted-foreground: 215 21% 65%;
-    --accent: 195 90% 50%;
-    --accent-foreground: 0 0% 100%;
+    --background: 147 51% 12%; /* Dark Green Jungle */
+    --foreground: 44 23% 90%; /* Light Gray */
+    --card: 147 51% 15%;
+    --card-foreground: 44 23% 90%;
+    --popover: 147 51% 15%;
+    --popover-foreground: 44 23% 90%;
+    --primary: 95 44% 74%; /* Pistachio */
+    --primary-foreground: 147 51% 12%;
+    --secondary: 153 23% 41%; /* William Hooker's Green */
+    --secondary-foreground: 44 23% 94%;
+    --muted: 153 23% 30%;
+    --muted-foreground: 153 23% 75%;
+    --accent: 199 29% 65%; /* Pewter Blue */
+    --accent-foreground: 147 51% 12%;
     --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217 32% 17%;
-    --input: 217 32% 17%;
-    --ring: 22 95% 50%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 153 23% 41%;
+    --input: 153 23% 41%;
+    --ring: 199 29% 65%;
   }
 }
 

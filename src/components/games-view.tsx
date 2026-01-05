@@ -2,7 +2,7 @@
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Wallet } from 'lucide-react';
+import { Wallet, DollarSign } from 'lucide-react';
 import Link from 'next/link';
 
 export function GamesView() {
@@ -33,6 +33,25 @@ export function GamesView() {
           <CardContent>
             <Button asChild className="w-full">
               <Link href="/games/budgeting-challenge">Play Now</Link>
+            </Button>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <div className="flex items-center gap-4">
+              <div className="p-3 rounded-lg bg-secondary/20 text-secondary">
+                <DollarSign className="w-8 h-8" />
+              </div>
+              <div>
+                <CardTitle>Coin Collector</CardTitle>
+                <CardDescription>A classic snake game with a financial twist.</CardDescription>
+              </div>
+            </div>
+          </CardHeader>
+          <CardContent>
+            <Button asChild className="w-full">
+              <Link href="/games/snake">Play Now</Link>
             </Button>
           </CardContent>
         </Card>

@@ -135,7 +135,9 @@ export function GamesView() {
              <CardDescription>Buy and sell stocks with fake money to learn the market risk-free.</CardDescription>
           </CardHeader>
           <CardContent className="flex-grow flex items-end">
-            <Button disabled className="w-full">Coming Soon</Button>
+            <Button asChild className="w-full">
+              <Link href="/games/stock-simulator">Play Now</Link>
+            </Button>
           </CardContent>
         </Card>
 

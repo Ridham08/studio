@@ -72,7 +72,7 @@ export function HomeView() {
                     </div>
                   </div>
                   {!isCompleted && (
-                    <Button asChild variant="secondary" size="sm">
+                    <Button asChild variant="secondary" size="sm" className="font-bold">
                       <Link href={`/lessons/${lesson.id}`}>Start</Link>
                     </Button>
                   )}

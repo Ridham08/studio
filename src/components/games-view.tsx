@@ -9,6 +9,8 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export function GamesView() {
 
+  const budgetingChallengeImage = PlaceHolderImages.find(p => p.id === 'budgeting-challenge-game');
+  const coinCollectorImage = PlaceHolderImages.find(p => p.id === 'coin-collector-game');
   const coinClimberImage = PlaceHolderImages.find(p => p.id === 'coin-climber-game');
   const stockSimulatorImage = PlaceHolderImages.find(p => p.id === 'stock-simulator-game');
 
@@ -25,17 +27,27 @@ export function GamesView() {
       </div>
 
       <div className="grid md:grid-cols-2 gap-6">
-        <Card className="flex flex-col">
-          <CardHeader>
-            <div className="flex items-center gap-4">
-              <div className="p-3 rounded-lg bg-accent/20 text-accent">
-                <Wallet className="w-8 h-8" />
-              </div>
-              <div>
-                <CardTitle>Budgeting Challenge</CardTitle>
-                <CardDescription>Can you make it through the month without overspending?</CardDescription>
-              </div>
+        <Card className="flex flex-col overflow-hidden">
+          {budgetingChallengeImage && (
+            <div className="relative h-40">
+              <Image 
+                src={budgetingChallengeImage.imageUrl} 
+                alt="Budgeting Challenge Game"
+                fill
+                className="object-cover"
+                data-ai-hint={budgetingChallengeImage.imageHint}
+              />
+               <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+               <div className="absolute bottom-4 left-4 flex items-center gap-2">
+                 <div className="p-2 rounded-lg bg-background/80 text-primary">
+                    <Wallet className="w-6 h-6" />
+                  </div>
+                 <h3 className="text-xl font-bold text-white">Budgeting Challenge</h3>
+               </div>
             </div>
+          )}
+          <CardHeader>
+             <CardDescription>Can you make it through the month without overspending?</CardDescription>
           </CardHeader>
           <CardContent className="flex-grow flex items-end">
             <Button asChild className="w-full">
@@ -44,17 +56,27 @@ export function GamesView() {
           </CardContent>
         </Card>
 
-        <Card className="flex flex-col">
-          <CardHeader>
-            <div className="flex items-center gap-4">
-              <div className="p-3 rounded-lg bg-secondary/20 text-secondary">
-                <DollarSign className="w-8 h-8" />
-              </div>
-              <div>
-                <CardTitle>Coin Collector</CardTitle>
-                <CardDescription>A classic snake game with a financial twist.</CardDescription>
-              </div>
+        <Card className="flex flex-col overflow-hidden">
+          {coinCollectorImage && (
+            <div className="relative h-40">
+              <Image 
+                src={coinCollectorImage.imageUrl} 
+                alt="Coin Collector Game"
+                fill
+                className="object-cover"
+                data-ai-hint={coinCollectorImage.imageHint}
+              />
+               <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+               <div className="absolute bottom-4 left-4 flex items-center gap-2">
+                 <div className="p-2 rounded-lg bg-background/80 text-primary">
+                    <DollarSign className="w-6 h-6" />
+                  </div>
+                 <h3 className="text-xl font-bold text-white">Coin Collector</h3>
+               </div>
             </div>
+          )}
+          <CardHeader>
+             <CardDescription>A classic snake game with a financial twist.</CardDescription>
           </CardHeader>
           <CardContent className="flex-grow flex items-end">
             <Button asChild className="w-full">

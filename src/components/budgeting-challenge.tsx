@@ -103,10 +103,15 @@ export function BudgetingChallenge() {
                 </div>
             )
         }
+
+        if (!currentEvent) {
+            return null; // Don't render if there's no event (e.g., between last event and game over screen)
+        }
+
         return (
             <div className="text-center">
-                 <p className="text-lg mb-4">{currentEvent?.description}</p>
-                {currentEvent?.isChoice ? (
+                 <p className="text-lg mb-4">{currentEvent.description}</p>
+                {currentEvent.isChoice ? (
                     <div className="flex justify-center gap-4">
                         <Button onClick={() => handleChoice(true)} variant="destructive">Spend ${currentEvent.cost}</Button>
                         <Button onClick={() => handleChoice(false)} variant="secondary">Save</Button>

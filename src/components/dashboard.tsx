@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Header } from '@/components/header';
 
-import { BookOpen, Shirt, Trophy, Route, Home, User } from 'lucide-react';
+import { BookOpen, Shirt, Trophy, Route, Home, User, Gamepad2 } from 'lucide-react';
 
 export function Dashboard({children}: {children?: ReactNode}) {
   const pathname = usePathname();
@@ -39,10 +39,11 @@ export function Dashboard({children}: {children?: ReactNode}) {
         {children}
       </main>
       <footer className="fixed bottom-0 left-0 right-0 bg-card border-t shadow-t-lg z-20">
-        <div className="grid grid-cols-6 max-w-lg mx-auto">
+        <div className="grid grid-cols-7 max-w-lg mx-auto">
           <NavItem href="/home" icon={Home} label="Home" />
           <NavItem href="/lessons" icon={BookOpen} label="Lessons" />
           <NavItem href="/wardrobe" icon={Shirt} label="Wardrobe" />
+          <NavItem href="/games" icon={Gamepad2} label="Games" />
           <NavItem href="/levels" icon={Route} label="Levels" />
           <NavItem href="/leaderboard" icon={Trophy} label="Leaderboard" />
           <NavItem href="/account" icon={User} label="Account" />
